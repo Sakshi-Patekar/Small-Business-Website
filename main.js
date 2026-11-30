@@ -57,7 +57,7 @@ if (stack) {
     (f.area ? fits(f.area) : ['Not leasable space', 'Parking in two basements']).forEach(t => {
       const s = document.createElement('span'); s.className = 'chip'; s.textContent = t; chips.appendChild(s);
     });
-    const img = document.getElementById('fPlan'); img.src = 'images/' + f.plan; img.alt = f.cap;
+    const img = document.getElementById('fPlan'); img.src = f.plan; img.alt = f.cap;
     document.getElementById('fCap').textContent = f.cap;
     document.getElementById('fEnquire').href = 'contact.html' + (f.area ? '?floor=' + encodeURIComponent(f.label + ' floor') : '');
   };
