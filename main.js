@@ -1,10 +1,100 @@
 /* Business Arcade – shared scripts (each block only runs if its elements exist on the page) */
 
+// ======================================================================
+// ENQUIRY FORM SETUP
+// 1. Sign up free at https://formspree.io and create a new form.
+// 2. It gives you an endpoint like https://formspree.io/f/abcdwxyz
+// 3. Paste the last part (abcdwxyz) below, between the quotes.
+// Until you do, the form falls back to opening the visitor's email app.
+// ======================================================================
+const FORMSPREE_ID = 'YOUR_FORM_ID';
+
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.documentElement.classList.add('js');
+
 // Mobile menu
 const menuBtn = document.getElementById('menuBtn'), nav = document.getElementById('nav');
 if (menuBtn) menuBtn.addEventListener('click', () => {
   const open = nav.classList.toggle('open');
   menuBtn.setAttribute('aria-expanded', open);
+});
+
+// ---------- Scroll effects: progress bar, glassy header, hero parallax ----------
+const header = document.querySelector('.site-header');
+const bar = document.createElement('div');
+bar.className = 'progress'; bar.setAttribute('aria-hidden', 'true');
+document.body.appendChild(bar);
+const heroPics = document.querySelector('.hero-pics');
+let ticking = false;
+const onScroll = () => {
+  const y = window.scrollY, max = document.documentElement.scrollHeight - innerHeight;
+  bar.style.setProperty('--p', max > 0 ? Math.min(y / max, 1) : 0);
+  if (header) header.classList.toggle('scrolled', y > 20);
+  if (heroPics && !reduceMotion && y < innerHeight) heroPics.style.setProperty('--py', (y * 0.12).toFixed(1) + 'px');
+  ticking = false;
+};
+addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+onScroll();
+
+// ---------- Scroll reveal: tag elements, then fade them in as they enter the screen ----------
+const tag = (selector, cls = 'reveal', step = 0.08) =>
+  document.querySelectorAll(selector).forEach((el, i, all) => {
+    el.classList.add(...cls.split(' '));
+    // stagger siblings in the same group
+    const idx = [...el.parentElement.children].indexOf(el);
+    if (all.length > 1) el.style.setProperty('--d', (Math.min(idx, 6) * step).toFixed(2) + 's');
+  });
+tag('.head');
+tag('.facts li');
+tag('.rows .row-item .txt');
+tag('.rows .row-item > img, .rows .contain, .section.dark img', 'reveal-img');
+tag('.mosaic > a', 'reveal zoom');
+tag('.gallery .g-item', 'reveal zoom', 0.06);
+tag('.spec', 'reveal left');
+tag('.list-card', 'reveal right');
+tag('.section.dark .two > div:first-child');
+tag('.person');
+tag('.form', 'reveal left');
+tag('#location', 'reveal right');
+tag('.floor-panel, .stack', 'reveal');
+tag('.band h2, .band .btn');
+tag('.why-card', 'reveal', 0.1);
+tag('.faq details', 'reveal', 0.05);
+tag('.foot > div');
+
+const revealables = document.querySelectorAll('.reveal, .reveal-img');
+if ('IntersectionObserver' in window && !reduceMotion) {
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+  revealables.forEach(el => io.observe(el));
+} else {
+  revealables.forEach(el => el.classList.add('in'));
+}
+
+// ---------- Count-up numbers in the facts strip ----------
+const counters = document.querySelectorAll('[data-count]');
+if (counters.length && 'IntersectionObserver' in window && !reduceMotion) {
+  const run = el => {
+    const end = parseFloat(el.dataset.count), dec = +(el.dataset.dec || 0), t0 = performance.now(), dur = 1600;
+    const step = now => {
+      const k = Math.min((now - t0) / dur, 1), eased = 1 - Math.pow(1 - k, 4);
+      el.textContent = (end * eased).toLocaleString('en-IN', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  const co = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { run(e.target); co.unobserve(e.target); }
+  }), { threshold: 0.6 });
+  counters.forEach(el => co.observe(el));
+}
+
+// ---------- Hover captions on image tiles ----------
+document.querySelectorAll('.mosaic > a, .g-item').forEach(el => {
+  if (!el.dataset.cap) return;
+  const c = document.createElement('span'); c.className = 'cap'; c.setAttribute('aria-hidden', 'true');
+  c.textContent = el.dataset.cap; el.appendChild(c);
 });
 
 // ---------- Floors page ----------
@@ -33,6 +123,7 @@ const fmt = n => n.toLocaleString('en-IN');
 const stack = document.getElementById('stack');
 
 if (stack) {
+  const panel = document.querySelector('.floor-panel');
   const fits = a => {
     const lo = Math.floor(a / 100 / 5) * 5, hi = Math.round(a / 80 / 5) * 5;
     return [`About ${lo}–${hi} workstations`, a >= 3000 ? 'Full-floor headquarters' : 'Compact team or branch office', 'Bare shell, ready for fit-out'];
@@ -60,6 +151,8 @@ if (stack) {
     const img = document.getElementById('fPlan'); img.src = f.plan; img.alt = f.cap;
     document.getElementById('fCap').textContent = f.cap;
     document.getElementById('fEnquire').href = 'contact.html' + (f.area ? '?floor=' + encodeURIComponent(f.label + ' floor') : '');
+    // replay the swap animation
+    panel.classList.remove('swap'); void panel.offsetWidth; panel.classList.add('swap');
   };
   window.showFloor = show;
   show('8');
@@ -83,10 +176,19 @@ const form = document.getElementById('enquiry');
 if (form) {
   const note = document.getElementById('formNote');
   const sel = document.getElementById('floorSelect');
+  const btn = form.querySelector('button[type=submit]');
+  const btnLabel = btn.innerHTML;
   FLOORS.filter(f => f.area).forEach(f => { const o = document.createElement('option'); o.textContent = f.label + ' floor'; sel.appendChild(o); });
-  const pre = new URLSearchParams(location.search).get('floor');
+  const qs = new URLSearchParams(location.search);
+  const pre = qs.get('floor');
   if (pre) sel.value = pre;
-  form.addEventListener('submit', e => {
+  const typeSel = form.elements.type;
+  const types = { visit: 'Schedule a site visit', plans: 'Request floor plans & brochure', lease: 'Leasing enquiry' };
+  if (typeSel && types[qs.get('type')]) typeSel.value = types[qs.get('type')];
+
+  const configured = FORMSPREE_ID && FORMSPREE_ID !== 'YOUR_FORM_ID';
+
+  form.addEventListener('submit', async e => {
     e.preventDefault();
     const d = Object.fromEntries(new FormData(form));
     let ok = true;
@@ -96,11 +198,37 @@ if (form) {
       if (bad) { el.classList.add('invalid'); ok = false; }
     });
     if (!ok) { note.className = 'form-note err'; note.textContent = 'Please enter a valid name, email and phone number.'; return; }
-    const body = [`Name: ${d.name}`, `Company: ${d.company || '-'}`, `Email: ${d.email}`, `Phone: ${d.phone}`,
-      `Space needed: ${d.size || '-'}`, `Preferred floor: ${d.floor || 'Any'}`, '', d.message || ''].join('\n');
-    location.href = 'mailto:sameer.patekar@ilfsindia.com?cc=eanam.khan@ilfsindia.com&subject=' +
-      encodeURIComponent('Business Arcade enquiry from ' + d.name) + '&body=' + encodeURIComponent(body);
-    note.className = 'form-note ok';
-    note.textContent = 'Thanks! Your email app should open with the enquiry ready to send.';
+    if (d._gotcha) return; // spam bot filled the hidden field
+
+    // Not set up yet: fall back to the visitor's email app
+    if (!configured) {
+      const body = [`Enquiry type: ${d.type || '-'}`, `Name: ${d.name}`, `Company: ${d.company || '-'}`, `Email: ${d.email}`, `Phone: ${d.phone}`,
+        `Space needed: ${d.size || '-'}`, `Preferred floor: ${d.floor || 'Any'}`, '', d.message || ''].join('\n');
+      location.href = 'mailto:sameer.patekar@ilfsindia.com?cc=eanam.khan@ilfsindia.com&subject=' +
+        encodeURIComponent('Business Arcade enquiry from ' + d.name) + '&body=' + encodeURIComponent(body);
+      note.className = 'form-note ok';
+      note.textContent = 'Thanks! Your email app should open with the enquiry ready to send.';
+      return;
+    }
+
+    btn.disabled = true; btn.innerHTML = '<span class="spin" aria-hidden="true"></span>Sending…';
+    note.className = 'form-note'; note.textContent = '';
+    const fd = new FormData(form);
+    fd.append('_subject', 'Business Arcade enquiry from ' + d.name);
+    try {
+      const res = await fetch('https://formspree.io/f/' + FORMSPREE_ID, {
+        method: 'POST', body: fd, headers: { Accept: 'application/json' }
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      form.innerHTML = `<div class="sent" role="status">
+        <div class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <h3>Thank you, ${d.name.replace(/[<>&"]/g, '')}!</h3>
+        <p>Your enquiry has reached our leasing team. We usually reply within one working day.</p>
+        <p style="color:var(--muted);font-size:.92rem">Need it sooner? Call <a href="tel:+919820607795">+91 98206 07795</a>.</p></div>`;
+    } catch (err) {
+      btn.disabled = false; btn.innerHTML = btnLabel;
+      note.className = 'form-note err';
+      note.innerHTML = 'Sorry, the enquiry could not be sent. Please try again, or call <a href="tel:+919820607795">+91 98206 07795</a>.';
+    }
   });
 }

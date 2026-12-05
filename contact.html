@@ -2,11 +2,29 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contact | Business Arcade, Lower Parel, Mumbai</title>
 <meta name="description" content="Contact the Business Arcade leasing team: Sameer Patekar and Eanam Khan, IL&FS. Address, distances and enquiry form.">
-<link rel="stylesheet" href="style.css"></head><body>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0f3d3e">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Business Arcade">
+<meta property="og:title" content="Contact | Business Arcade, Lower Parel, Mumbai">
+<meta property="og:description" content="Contact the Business Arcade leasing team: Sameer Patekar and Eanam Khan, IL&FS. Address, distances and enquiry form.">
+<meta property="og:url" content="https://sakshi-patekar.github.io/Business-Website/contact.html">
+<meta property="og:image" content="https://sakshi-patekar.github.io/Business-Website/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Business Arcade, a glass office tower in Lower Parel, Mumbai">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script></head><body>
 <header class="site-header"><div class="wrap bar">
 <a class="brand" href="index.html">Business Arcade<small>Lower Parel, Mumbai</small></a>
 <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Toggle menu"><span></span><span></span><span></span></button>
-<nav class="nav" id="nav"><a href="index.html">Home</a><a href="building.html">Building</a><a href="floors.html">Floors & Plans</a><a href="gallery.html">Gallery</a><a class="cta on" href="contact.html">Contact</a></nav></div></header>
+<nav class="nav" id="nav"><a href="index.html">Home</a><a href="building.html">Building</a><a href="floors.html">Floors & Plans</a><a href="gallery.html">Gallery</a><a class="cta on" href="contact.html">Enquire now</a></nav></div></header>
 <main>
 
 <section class="page-head"><div class="wrap"><div><span class="tag" style="color:#ffb199">Contact</span><h1>Let&rsquo;s talk about your space.</h1><p>Call or email either of our contacts, or send an enquiry using the form.</p></div><img src="lobby-render.jpg" alt="Entrance lobby"></div></section>
@@ -20,25 +38,40 @@
 <div class="two" style="margin-top:50px">
 <form id="enquiry" class="form" novalidate>
 <h3>Send an enquiry</h3>
+<label>I&rsquo;d like to<select name="type"><option>Leasing enquiry</option><option>Schedule a site visit</option><option>Request floor plans &amp; brochure</option></select></label>
 <label>Name<input type="text" name="name" autocomplete="name" required></label>
 <label>Company<input type="text" name="company" autocomplete="organization"></label>
 <div class="row2"><label>Email<input type="email" name="email" autocomplete="email" required></label><label>Phone<input type="tel" name="phone" autocomplete="tel" inputmode="tel" required></label></div>
 <div class="row2"><label>Space needed<select name="size"><option value="">Select</option><option>About 1 floor (~3,000 sq ft)</option><option>2 floors</option><option>3 or more floors</option><option>Not sure yet</option></select></label>
 <label>Preferred floor<select name="floor" id="floorSelect"><option value="">Any</option></select></label></div>
 <label>Message<textarea name="message" rows="4" placeholder="Team size, timeline, anything else"></textarea></label>
-<button class="btn" type="submit">Send enquiry</button><p class="form-note" id="formNote" role="status"></p>
+<label class="hp" aria-hidden="true">Leave this empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
+<button class="btn" type="submit">Send enquiry <span class="arr" aria-hidden="true">&rarr;</span></button><p class="form-note" id="formNote" role="status"></p>
 </form>
 <div id="location">
 <div class="office"><h3>Business Arcade</h3><p>Plot 584, Sayani Road, Opp. S.T. Bus Stand,<br>Lower Parel, Mumbai 400013</p><p>Head office: IL&amp;FS Financial Centre, Plot C 22, G Block, Bandra Kurla Complex, Bandra (East), Mumbai 400051<br>Tel: <a href="tel:+912226533333">+91 22 2653 3333</a> / 3232<br><a href="mailto:info@ilfsindia.com">info@ilfsindia.com</a></p></div>
 <table class="dist" style="margin-top:22px"><caption class="sr">Distances</caption>
 <tr><th scope="row">Bus stop</th><td>Adjacent</td></tr><tr><th scope="row">Prabhadevi station</th><td>0.5 km</td></tr><tr><th scope="row">Dadar station</th><td>1.7 km</td></tr><tr><th scope="row">Nariman Point</th><td>13.3 km</td></tr><tr><th scope="row">Domestic airport</th><td>15.6 km</td></tr></table>
-<img src="location-plan.jpg" alt="Location plan" style="border-radius:14px;background:#fff">
-<p style="margin-top:14px"><a class="btn alt sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Business+Arcade+Sayani+Road+Lower+Parel+Mumbai">Open in Google Maps</a></p>
+<div class="map"><iframe title="Map showing Business Arcade on Sayani Road, Lower Parel" src="https://www.google.com/maps?q=Business+Arcade+Sayani+Road+Lower+Parel+Mumbai&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+<p style="margin-top:14px"><a class="btn alt sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Business+Arcade+Sayani+Road+Lower+Parel+Mumbai">Open in Google Maps</a></p>
+<img loading="lazy" src="location-plan.jpg" alt="Location plan from the brochure showing Business Arcade near Parel station" style="border-radius:14px;background:#fff;margin-top:18px">
 </div></div></div></section>
+<section class="section white"><div class="wrap">
+<div class="head"><span class="tag">FAQ</span><h2>Questions people usually ask.</h2></div>
+<div class="faq">
+<details><summary>What condition are the floors handed over in?</summary><p>Office floors are bare shell, ready for your own fit-out. Each office has a furnished toilet, a dedicated store room and a power connection at the tap-off point.</p></details>
+<details><summary>How big is a floor?</summary><p>A typical floor (2nd&ndash;4th, 6th&ndash;11th and 13th) is about 3,195 sq ft chargeable. The 5th, 12th and 14th floors are smaller. See every floor on the <a href="floors.html">Floors &amp; Plans</a> page.</p></details>
+<details><summary>Can I take more than one floor?</summary><p>Yes, you can enquire about several floors. Tell us how much space you need in the form and the team will let you know which floors are free.</p></details>
+<details><summary>Which floors are available right now?</summary><p>Availability changes, so please call or send an enquiry and the leasing team will tell you the current vacancies.</p></details>
+<details><summary>Is there power backup?</summary><p>Yes. Tenant areas have 100% DG (diesel generator) power backup.</p></details>
+<details><summary>Is there parking?</summary><p>The building has 32 stack car parks across two basements. Ask the team about parking with your floor.</p></details>
+<details><summary>What is the rent and lease term?</summary><p>Rent and lease terms are shared on request. Contact Sameer Patekar or Eanam Khan using the numbers above.</p></details>
+<details><summary>How do I visit the building?</summary><p>Choose &ldquo;Schedule a site visit&rdquo; in the form, or call either contact. The building is opposite the Parel S.T. bus depot, 0.5 km from Prabhadevi and Parel stations.</p></details>
+</div></div></section>
 </main>
 <footer class="site-footer"><div class="wrap">
 <div class="foot">
-<div><h4>Business Arcade</h4><p>Plot 584, Sayani Road, Opp. S.T. Bus Stand,<br>Lower Parel, Mumbai 400013</p><p>Owned by Infrastructure Leasing &amp; Financial Services Ltd (IL&amp;FS)</p></div>
+<div><h4>Business Arcade</h4><p>Plot 584, Sayani Road, Opp. S.T. Bus Stand,<br>Lower Parel, Mumbai 400013</p><p>Owned by Infrastructure Leasing &amp; Financial Services Ltd (IL&amp;FS)</p><p class="foot-links"><a href="Business-Arcade-brochure.pdf" download>Download brochure (PDF)</a> &middot; <a href="contact.html?type=visit">Book a site visit</a></p></div>
 <div><h4>Enquiries</h4><p><strong>Sameer Patekar</strong><br><a href="tel:+919820607795">+91 98206 07795</a><br><a href="mailto:sameer.patekar@ilfsindia.com">sameer.patekar@ilfsindia.com</a></p></div>
 <div><h4>&nbsp;</h4><p><strong>Eanam Khan</strong><br><a href="tel:+919820535087">+91 98205 35087</a><br><a href="mailto:eanam.khan@ilfsindia.com">eanam.khan@ilfsindia.com</a></p></div>
 </div>
